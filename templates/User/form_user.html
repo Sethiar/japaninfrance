@@ -1,0 +1,45 @@
+{% extends 'baseform.html.jinja2' %}
+
+{% block head_content %}
+    <meta name="description" content="Formulaire d'adhésion aux conditions générales de vente du site www.japaninfrance.fr permettant de devenir un client.">
+    <title>{% block title %}Formulaire d'adhésion pour s'inscrire sur le site{% endblock %}</title>
+{% endblock %}
+
+{% block body_content %}
+    <header>
+        <p>Bienvenue aux nouveaux clients, veuillez remplir ce formulaire afin de renseigner vos informations.</p>
+        <p>Pour tout renseignement supplémentaire, vous pouvez consulter notre <b>FAQ</b> ou les <b>conditions générales de vente</b></p>
+    </header>
+
+    <form method="POST" action="{{ url_for('user_recording') }}">
+        <div class="imgcontainer">
+            <img src="{{ url_for('static', filename='Images/images_formulaire/greetings.jpg') }}" alt="Avatar" class="avatar">
+        </div>
+
+        <h3>Enregistrement Utilisateur</h3>
+
+        <div class="container">
+            {{ form.nom.label }} {{ form.nom() }}
+            <br><br>
+            {{ form.prenom.label }} {{ form.prenom() }}
+            <br><br>
+            {{ form.email.label }} {{ form.email }}
+            <br><br>
+            {{ form.date_naissance.label }} {{ form.date_naissance() }}
+            <br><br>
+            <label for="genre">Genre : </label>
+            <input type="radio" id="genre-m" name="genre" value="Masculin">
+            <label for="genre-m">Masculin</label>
+            <input type="radio" id="genre-f" name="genre" value="Féminin">
+            <label for="genre-f">Féminin</label>
+            <input type="radio" id="None" name="genre" value="None">
+            <label for="None">Non renseigné</label>
+        </div>
+
+        <div class="container" style="background-color:#f1f1f1">
+            <button type="submit" class="validatedbtn">Validation de la souscription</button>
+            <button type="button" class="cancelledbtn"><a href="{{ url_for('landing_page') }}">Annulation de la souscription et retourner à l'accueil</a></button>
+            <a href="{{ url_for('cgv') }}" class="bouton_renvoi"><b>Accéder aux conditions générales de vente</b></a>
+        </div>
+    </form>
+{% endblock %}
